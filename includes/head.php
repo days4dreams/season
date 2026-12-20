@@ -5,6 +5,8 @@
  *
  * Set these in the page BEFORE including this file:
  *   $title        Page title, e.g. "FAQs" (the site name is added automatically)
+ *   $seoTitle     Optional. The whole title for Google and sharing, used instead of
+ *                 $title + site name. Keep it to about 60 characters.
  *   $description  One or two sentences for Google and social media (about 150 characters)
  *   $overPhoto    true when the page opens with a full-width photo: the header
  *                 then sits on top of the photo in light colours
@@ -13,7 +15,7 @@
  */
 require_once __DIR__ . '/config.php';
 
-$fullTitle   = (isset($title) && $title !== '') ? $title . ' | ' . $site['name'] : $site['name'] . ' | ' . $site['home_title'];
+$fullTitle   = (isset($seoTitle) && $seoTitle !== '') ? $seoTitle : ((isset($title) && $title !== '') ? $title . ' | ' . $site['name'] : $site['name'] . ' | ' . $site['home_title']);
 $description = $description ?? $site['description'];
 $canonical   = $site['url'] . (current_path() === '/' ? '/' : current_path());
 $shareImage  = $site['url'] . ($ogImage ?? $site['default_image']);

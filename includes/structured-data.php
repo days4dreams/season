@@ -1,12 +1,13 @@
 <?php
 /**
- * Structured data for Google: describes Staying Season as a business and
- * links it to its homes' own sites. Shown on the homepage only.
+ * Structured data for Google: describes Staying Season as a business (Organization)
+ * and the website itself (WebSite), and links it to its homes' own sites.
+ * Shown on the homepage only.
  * Test it at https://search.google.com/test/rich-results
  */
-$data = [
-    '@context' => 'https://schema.org',
+$organization = [
     '@type' => 'Organization',
+    '@id' => $site['url'] . '/#organization',
     'name' => $site['name'],
     'description' => $site['description'],
     'url' => $site['url'] . '/',
@@ -18,5 +19,14 @@ $data = [
         ['@type' => 'LodgingBusiness', 'name' => "Winter's Nook", 'url' => 'https://winter.stayingseason.com/'],
     ],
 ];
+$website = [
+    '@type' => 'WebSite',
+    '@id' => $site['url'] . '/#website',
+    'name' => $site['name'],
+    'url' => $site['url'] . '/',
+    'inLanguage' => 'en-GB',
+    'publisher' => ['@id' => $site['url'] . '/#organization'],
+];
+$data = ['@context' => 'https://schema.org', '@graph' => [$organization, $website]];
 ?>
   <script type="application/ld+json"><?= json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_HEX_TAG) ?></script>
