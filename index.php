@@ -5,6 +5,7 @@
  * The four homes are in the $homes list just below, in the order they appear.
  */
 $title = '';   // the homepage uses the site name and tagline as its title
+$seoTitle = 'Holiday & Long Stays in Northumberland & Newcastle | Staying Season';   // the title for Google and sharing
 require __DIR__ . '/includes/content.php';
 require __DIR__ . '/includes/head.php';
 

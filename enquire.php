@@ -7,6 +7,7 @@
  * The form's wording and choices are written straight in below: edit them here.
  */
 $title = 'Get in touch';
+$seoTitle = 'Enquire | Staying Season Homes in Northumberland & Newcastle';   // the title for Google and sharing
 $description = "Get in touch with Lauren and David about staying at one of our homes, or about Staying Season.";
 $overPhoto = true;
 require __DIR__ . '/includes/content.php';

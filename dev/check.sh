@@ -31,6 +31,7 @@ while read -r url; do [ -n "$url" ] && check "$url" 200; done < dev/urls.txt
 check /sitemap.xml 200
 check /robots.txt 200
 check /this-page-does-not-exist 404
+check /enquire/ 301   # trailing slash redirects to /enquire
 check /includes/config.php 404   # private folders stay private
 
 if grep -qiE 'Deprecated|Warning|Notice|Fatal' /tmp/season-check.log; then
